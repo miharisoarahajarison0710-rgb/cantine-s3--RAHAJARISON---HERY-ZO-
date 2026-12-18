@@ -83,50 +83,50 @@ Les cas ne s'influencent pas entre eux : on peut les passer dans n'importe quel 
 
 > Bonjour, je suis Hanta, la responsable de la cantine. Chaque semaine, je reçois des demandes par téléphone et je les écris sur un cahier. Il y a des erreurs : des noms oubliés, des dates impossibles, des jours où je promets plus de repas que la cuisine ne peut en servir. Je voudrais que le site refuse les mauvaises demandes avant de les enregistrer. Merci !
 
-### Travail demandé
+   ### Travail demandé
 
-Créez la route `POST /reserver` qui :
+   Créez la route `POST /reserver` qui :
 
-1. lit les champs du formulaire ;
-2. contrôle les règles **R1, R2, R3, R4**, dans cet ordre ;
-3. si tout est correct, enregistre la réservation avec `statut = 'confirmee'`, `date_reservation` = la date du jour reçue, et **`montant = 0`** pour l'instant (le prix arrive au niveau 2) ;
-4. réaffiche la page avec un message de succès ou d'erreur.
+   1. lit les champs du formulaire ;
+   2. contrôle les règles **R1, R2, R3, R4**, dans cet ordre ;
+   3. si tout est correct, enregistre la réservation avec `statut = 'confirmee'`, `date_reservation` = la date du jour reçue, et **`montant = 0`** pour l'instant (le prix arrive au niveau 2) ;
+   4. réaffiche la page avec un message de succès ou d'erreur.
 
-### Les règles
+   ### Les règles
 
-**R1 · Saisies correctes**
+   **R1 · Saisies correctes**
 
-- Le **nom du client**, une fois les espaces du début et de la fin enlevés, compte de 1 à 40 caractères.
-- Le nombre de **couverts par jour** est un entier de 1 à 50. Sont refusés : `0`, `51`, `abc`, `12,5`.
-- Le **menu** existe dans la table `menus`.
+   - Le **nom du client**, une fois les espaces du début et de la fin enlevés, compte de 1 à 40 caractères.
+   - Le nombre de **couverts par jour** est un entier de 1 à 50. Sont refusés : `0`, `51`, `abc`, `12,5`.
+   - Le **menu** existe dans la table `menus`.
 
-*Exemple : « Rakoto », 20 couverts, menu classique → valide. Cas limites : 50 couverts accepté, 51 refusé.*
+   *Exemple : « Rakoto », 20 couverts, menu classique → valide. Cas limites : 50 couverts accepté, 51 refusé.*
 
-**R2 · Dates correctes**
+   **R2 · Dates correctes**
 
-- Les deux dates sont au format `AAAA-MM-JJ` et existent vraiment (le `2026-02-30` n'existe pas).
-- La date de fin n'est pas avant la date de début. Même jour = une réservation d'un jour.
-- La durée est d'au plus **5 jours**, premier et dernier jour compris.
+   - Les deux dates sont au format `AAAA-MM-JJ` et existent vraiment (le `2026-02-30` n'existe pas).
+   - La date de fin n'est pas avant la date de début. Même jour = une réservation d'un jour.
+   - La durée est d'au plus **5 jours**, premier et dernier jour compris.
 
-*Exemple : du 2026-04-27 au 2026-05-01, c'est 5 jours : accepté. Du 2026-04-10 au 2026-04-15, c'est 6 jours : refusé.*
+   *Exemple : du 2026-04-27 au 2026-05-01, c'est 5 jours : accepté. Du 2026-04-10 au 2026-04-15, c'est 6 jours : refusé.*
 
-**R3 · Délai de préparation**
+   **R3 · Délai de préparation**
 
-Le premier jour doit tomber **au moins 2 jours après la date du jour**.
+   Le premier jour doit tomber **au moins 2 jours après la date du jour**.
 
-*Exemple avec la date du jour 2026-03-02 : début le 2026-03-04 → accepté ; début le 2026-03-03 → refusé.*
+   *Exemple avec la date du jour 2026-03-02 : début le 2026-03-04 → accepté ; début le 2026-03-03 → refusé.*
 
-**R4 · Disponibilité**
+   **R4 · Disponibilité**
 
-Pour **chaque jour** de la période demandée :
+   Pour **chaque jour** de la période demandée :
 
-> couverts déjà réservés ce jour-là + couverts demandés ≤ 120
+   > couverts déjà réservés ce jour-là + couverts demandés ≤ 120
 
-- « Déjà réservés ce jour-là » = la somme des couverts des réservations **confirmées** dont la période contient ce jour.
-- Un seul jour en dépassement suffit pour refuser toute la demande.
-- Les réservations **annulées ne comptent pas**.
+   - « Déjà réservés ce jour-là » = la somme des couverts des réservations **confirmées** dont la période contient ce jour.
+   - Un seul jour en dépassement suffit pour refuser toute la demande.
+   - Les réservations **annulées ne comptent pas**.
 
-*Exemple avec les données de démonstration : le 2026-03-11, le Collège Andohalo (80 couverts) et l'Association Fihavanana (30 couverts) ont réservé, soit 110 couverts. Il reste 10 places : 10 couverts demandés → accepté (110 + 10 = 120) ; 11 couverts → refusé (121).*
+   *Exemple avec les données de démonstration : le 2026-03-11, le Collège Andohalo (80 couverts) et l'Association Fihavanana (30 couverts) ont réservé, soit 110 couverts. Il reste 10 places : 10 couverts demandés → accepté (110 + 10 = 120) ; 11 couverts → refusé (121).*
 
 ### Jeux d'essai du niveau 1
 

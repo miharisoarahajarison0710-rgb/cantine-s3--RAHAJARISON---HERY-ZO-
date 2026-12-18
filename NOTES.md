@@ -4,10 +4,10 @@
 
 | | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
 |---|---|---|---|
-| Étudiant A | | ETU | |
-| Étudiant B | | ETU | |
+| Étudiant A | RAHAJARISON Diego | ETU004779 | |
+| Étudiant B | HERY ZO Valimbavaka | ETU004846 | |
 
-Adresse du dépôt public : 
+Adresse du dépôt public : https://github.com/miharisoarahajarison0710-rgb/cantine-s3--RAHAJARISON---HERY-ZO-
 
 ---
 
