@@ -13,7 +13,7 @@ Une ligne par demande.
 
 | N° | Date | Outil | Demande (résumé) | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
 |---|---|---|---|---|---|---|
-| 1 | | | | | | |
+| 1 | 18/12/2026 16:39 | Claude | | | couvert trop nombreux  | c788658 |
 | 2 | | | | | | |
 
 ## Bilan personnel
