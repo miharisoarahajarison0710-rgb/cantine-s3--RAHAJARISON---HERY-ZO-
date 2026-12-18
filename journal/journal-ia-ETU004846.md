@@ -4,8 +4,8 @@
 > L'IA est autorisée **à condition d'être déclarée ici**. Un usage non déclaré est sanctionné par une note négative.
 > Aucun usage d'IA ? Écrivez « Aucun usage d'IA » dans la section ci-dessous et gardez le fichier.
 
-- **Nom et prénom** : 
-- **Numéro d'étudiant** : ETU
+- **Nom et prénom** : HERY ZO Valimbavaka Fandresena
+- **Numéro d'étudiant** : ETU004846
 
 ## Usages de l'IA
 
@@ -13,8 +13,8 @@ Une ligne par demande.
 
 | N° | Date | Outil | Demande (résumé) | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
 |---|---|---|---|---|---|---|
-| 1 | | | | | | |
-| 2 | | | | | | |
+| 1 | 18/12/26 | Claude | | | | |
+| 2 | 18/12/26 | | | | | |
 
 ## Bilan personnel
 

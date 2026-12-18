@@ -6,6 +6,7 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use App\ControleSaisie;
 use App\Database;
+use App\Disponibilite;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
@@ -23,11 +24,11 @@ Flight::route('GET /', function () {
     ]);
 });
 
-// T1 : réserver. T2 : contrôles R1 et R2. (R3 et R4 seront ajoutées par T3.)
+// T1 : route POST /reserver. Les contrôles sont ajoutés par T2 (R1, R2) et T3 (R3, R4).
 Flight::route('POST /reserver', function () {
     $pdo = Database::connexion();
 
-    // Étape 1 : lire les champs du formulaire
+    // T1 : Étape 1 : lire les champs du formulaire
     $formulaire = Flight::request()->data->getData();
     $nomClient = $formulaire['client'] ?? '';
     $codeMenu = $formulaire['menu'] ?? '';
@@ -37,12 +38,22 @@ Flight::route('POST /reserver', function () {
     $dateDuJour = trim($formulaire['date_jour'] ?? '');
 
     // Étape 2 : contrôler dans l'ordre. Le premier refus s'affiche seul.
+    // T2 : R1 (saisies correctes)
     $erreur = ControleSaisie::verifierR1($pdo, $nomClient, $couvertsParJour, $codeMenu);
+    // T2 : R2 (dates correctes)
     if ($erreur === null) {
         $erreur = ControleSaisie::verifierR2($dateDuJour, $dateDebut, $dateFin);
     }
-    
-    // Étape 3 : enregistrer seulement si aucune erreur
+    // T3 : R3 (délai de préparation)
+    if ($erreur === null) {
+        $erreur = Disponibilite::verifierR3($dateDuJour, $dateDebut);
+    }
+    // T3 : R4 (disponibilité)
+    if ($erreur === null) {
+        $erreur = Disponibilite::verifierR4($pdo, $dateDebut, $dateFin, (int) $couvertsParJour);
+    }
+
+    // T1 : Étape 3 : enregistrer seulement si aucune erreur
     if ($erreur === null) {
         $requete = $pdo->prepare(
             "INSERT INTO reservations (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)
@@ -74,7 +85,7 @@ Flight::route('POST /reserver', function () {
         ];
     }
 
-    // Étape 4 : réafficher la page
+    // T1 : Étape 4 : réafficher la page
     Flight::render('accueil', [
         'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
         'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
