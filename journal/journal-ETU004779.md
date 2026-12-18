@@ -16,7 +16,7 @@ Une ligne par tâche (ou par correction importante).
 |---|---|---|---|---|
 | 18/12/2026 15:04:40 | depot public cree , premier commit "Projet de depart"| 965d689 | Page d'acceuil affichee | Valimbavaka a clone le depot et lance la page : il voit la meme liste |
 | 18/12/2026 16:00 | T1 |  bf45ed1  | | |
-| 18/12/2026  | | | | |
+| 18/12/2026 16:39 | T2 | c788658 | | |
 
 ## Difficultés rencontrées
 
