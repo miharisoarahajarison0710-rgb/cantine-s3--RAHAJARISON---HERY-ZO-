@@ -88,9 +88,10 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 1
 
-1. 
-2. 
-3. 
+1. Les contrôles du navigateur (champ « nombre », champ « date ») peuvent être contournés : on peut modifier la page, ou envoyer une requête sans passer par le formulaire (avec un outil comme curl). Un vieux navigateur peut aussi ne pas les appliquer. Le serveur reçoit donc n'importe quoi et doit tout vérifier lui-même. Ici les champs sont en texte libre exprès, pour que le contrôle se fasse dans le code PHP.
+2. La règle est appliquée dans `couvertsDejaReserves` (fichier `src/Disponibilite.php`), avec la condition `statut = 'confirmee'` dans la requête SQL. Si on l'oubliait, Mme Hanta verrait des demandes refusées à tort à cause de réservations annulées. Exemple : le 10 mars, le Collège Andohalo a 80 couverts et la réservation annulée n° 4 en avait 50. Une demande de 40 couverts serait refusée (80 + 50 + 40 = 170) alors qu'elle devrait être acceptée (80 + 40 = 120).
+3. On vérifie dans un ordre fixe pour que le résultat soit toujours le même et qu'un seul message s'affiche à la fois. Cela permet aussi à une règle de s'appuyer sur les précédentes : R3 et R4 calculent avec des dates, donc elles ne sont lancées qu'après R2, qui a vérifié que les dates existent. Exemple de saisie qui viole deux règles : un client qui demande 0 couvert avec un début le 2026-03-02 (date du jour 2026-03-02). Cela viole R1 (0 couvert) et R3 (délai trop court). C'est « R1 » qui s'affiche, car R1 est vérifiée en premier.
+ 
 
 ### Niveau 2
 
